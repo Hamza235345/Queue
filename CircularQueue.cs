@@ -1,6 +1,6 @@
 using System.Diagnostics.Metrics;
 
-class circularqueue
+class Circularqueue
 {
     private int[] queue = new int[5];
     private int frontpoint = 0;
@@ -31,7 +31,7 @@ class circularqueue
         }
     }
 
-    public void DeQueue(int value)
+    public void DeQueue()
     {
         if (!IsEmpty())
         {
@@ -54,6 +54,17 @@ class circularqueue
         {
             Console.WriteLine(queue[frontpoint]);
         }
+    }
+
+    public void Display()
+    {
+        for (int i = 0; i < count; i++)
+        {
+            int index = (frontpoint + i) % queue.Length;
+            Console.Write(queue[index] + " ");
+        }
+
+        Console.WriteLine();
     }
 
 }
